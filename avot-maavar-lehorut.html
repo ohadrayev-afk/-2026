@@ -15,194 +15,318 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: one calm RTL reading column on white paper, logo colors in small doses (design system: אוהד רייב). Deliberately light-only, like his documents. */
 :root {
   --paper: #FFFFFF;
+  --paper-2: #F7FAF9;
   --ink: #2E3D4F;
   --slate: #4E6680;
   --muted: #5F6B78;
   --teal: #2F7F78;
+  --teal-strong: #00897B;
   --teal-soft: #7FC4BE;
   --mint: #EAF5F2;
   --peach: #F4B193;
+  --peach-strong: #D9643A;
   --peach-50: #FDF1EA;
   --sage: #A9D3B6;
   --line: #D6DEE5;
   --font: "Assistant", "Arial", sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
   color-scheme: light;
 }
-body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.7; }
-.page { direction: rtl; text-align: right; max-width: 760px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 56px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.7; overflow-x: hidden; }
 h1, h2, h3 { color: var(--slate); margin: 0; text-wrap: balance; line-height: 1.25; }
-h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 800; }
-h2 { font-size: 1.5rem; font-weight: 700; }
-h3 { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.45rem, 3.6vw, 1.9rem); font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
 p { margin: 0; }
 a { color: var(--teal); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
-section { display: flex; flex-direction: column; gap: 18px; }
-.eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: var(--teal); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.page { display: flex; flex-direction: column; gap: 88px; padding-bottom: 64px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--teal); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
 .prose { max-width: 62ch; }
 
+/* reading progress */
+.progress { position: fixed; top: 0; right: 0; left: 0; height: 4px; z-index: 50; }
+.progress span { display: block; height: 100%; width: 100%; transform-origin: right; transform: scaleX(0); background: linear-gradient(to left, var(--teal-soft), var(--teal), var(--peach)); }
+
 /* hero */
-.hero { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--mint) 0%, var(--paper) 100%); padding-block: 72px 96px; isolation: isolate; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero .wrap { display: flex; flex-direction: column; gap: 20px; }
 .discs { display: flex; gap: 8px; }
-.discs span { width: 14px; height: 14px; border-radius: 9999px; display: block; }
+.discs span { width: 14px; height: 14px; border-radius: 9999px; display: block; animation: bob 3.2s var(--ease) infinite; }
 .discs span:nth-child(1) { background: var(--teal-soft); }
-.discs span:nth-child(2) { background: var(--peach); }
-.discs span:nth-child(3) { background: var(--sage); }
-.lead { font-size: 1.18rem; line-height: 1.75; max-width: 58ch; }
-.byline { font-size: 0.88rem; color: var(--muted); }
+.discs span:nth-child(2) { background: var(--peach); animation-delay: .25s; }
+.discs span:nth-child(3) { background: var(--sage); animation-delay: .5s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.lead { font-size: 1.22rem; line-height: 1.75; max-width: 56ch; }
+.byline { font-size: 0.92rem; color: var(--muted); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.cta { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 9999px; box-shadow: 0 6px 18px -8px rgba(47,127,120,.7); transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; }
+.cta:hover { transform: translateY(-2px); background: #276B65; box-shadow: 0 10px 24px -10px rgba(47,127,120,.8); }
+.cta .arrow { transition: transform .25s var(--ease); }
+.cta:hover .arrow { transform: translateX(-4px); }
+.cta.ghost { background: rgba(255,255,255,.75); color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal-soft); }
+.cta.ghost:hover { background: #fff; }
 
-/* figures */
-.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
-.figure { padding: 20px 0 20px 24px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.figure + .figure { border-right: 1px solid var(--line); padding-right: 24px; }
-.figure b { font-size: 2.1rem; font-weight: 800; color: var(--teal); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.figure span { font-size: 0.95rem; color: var(--ink); }
-.figure small { font-size: 0.78rem; color: var(--muted); }
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: -48px; position: relative; z-index: 2; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; box-shadow: 0 14px 30px -24px rgba(46,61,79,.45); }
+.stat b { font-size: clamp(1.9rem, 5vw, 2.5rem); font-weight: 800; color: var(--teal); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat.hot b { color: var(--peach-strong); }
+.stat span { font-size: 0.95rem; }
+.stat small { font-size: 0.78rem; color: var(--muted); margin-top: auto; }
 
-/* change areas */
-.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
-.area { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.area h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--teal-soft); margin-left: 8px; vertical-align: middle; }
+/* chart */
+.chart { margin: 0; background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.chart-title { font-weight: 700; color: var(--ink); }
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.bar { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: 14px; }
+.bar .lbl { font-size: 0.95rem; line-height: 1.35; }
+.bar .track { height: 30px; display: flex; align-items: center; gap: 10px; }
+.bar .fill { height: 100%; width: calc(var(--v) * 3.2%); min-width: 6px; border-radius: 4px 0 0 4px; background: var(--teal-strong); transform-origin: right; transition: transform 1.1s var(--ease); }
+.bar.hot .fill { background: var(--peach-strong); }
+.bar .val { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; transition: opacity .6s .8s; }
+.bar:nth-child(2) .fill { transition-delay: .15s; }
+.bar:nth-child(3) .fill { transition-delay: .3s; }
+.chart-note { font-size: 0.85rem; color: var(--muted); }
+.js .chart:not(.in) .fill { transform: scaleX(0); }
+.js .chart:not(.in) .val { opacity: 0; }
+
+/* areas */
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.area { position: relative; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: opacity .8s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.area:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -22px rgba(46,61,79,.5); border-color: var(--teal-soft); }
+.area .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--mint); color: var(--teal); }
+.area:nth-child(2) .ic { background: var(--peach-50); color: var(--peach-strong); }
+.area:nth-child(3) .ic { background: #EEF2F6; color: var(--slate); }
+.area:nth-child(4) .ic { background: #EEF6F0; color: #3F8A57; }
+.area .ic svg { width: 24px; height: 24px; }
+.area::after { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: var(--mint); left: -70px; bottom: -70px; opacity: 0; transform: scale(.4); transition: opacity .4s, transform .6s var(--ease); }
+.area:hover::after { opacity: .7; transform: scale(1); }
+.area > * { position: relative; z-index: 1; }
 
 /* timeline */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; position: relative; }
-.timeline::before { content: ""; position: absolute; top: 7px; right: 7px; left: 7px; height: 1px; background: var(--line); }
-.timeline li { position: relative; padding-top: 30px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.timeline li::before { content: ""; position: absolute; top: 0; right: 0; width: 15px; height: 15px; border-radius: 9999px; background: var(--paper); border: 2px solid var(--teal-soft); box-sizing: border-box; }
-.timeline li.peak::before { background: var(--peach); border-color: var(--peach); }
-.timeline .when { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.timeline::before, .timeline::after { content: ""; position: absolute; top: 9px; right: 9px; left: 9px; height: 2px; border-radius: 2px; }
+.timeline::before { background: var(--line); }
+.timeline::after { background: linear-gradient(to left, var(--teal-soft), var(--peach-strong)); transform-origin: right; transform: scaleX(var(--p, 1)); }
+.timeline li { position: relative; padding-top: 36px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.timeline li::before { content: ""; position: absolute; top: 0; right: 0; width: 20px; height: 20px; border-radius: 9999px; background: var(--paper); border: 3px solid var(--teal-soft); z-index: 1; transition: background .4s, transform .4s var(--ease); }
+.timeline li.lit::before { background: var(--teal-soft); transform: scale(1.1); }
+.timeline li.peak::before { border-color: var(--peach-strong); }
+.timeline li.peak.lit::before { background: var(--peach-strong); }
+.timeline li.peak::after { content: ""; position: absolute; top: 0; right: 0; width: 20px; height: 20px; border-radius: 9999px; background: var(--peach); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+.timeline .when { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.timeline .peak .when { color: var(--peach-strong); }
 .timeline p { font-size: 0.95rem; line-height: 1.6; }
 
-/* note box */
-.note { background: var(--peach-50); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.note h2 { font-size: 1.3rem; }
+/* signs */
+.note { background: var(--peach-50); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden; }
+.note::before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(244,177,147,.45), transparent 70%); left: -80px; top: -80px; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(70px, 50px); } }
+.note > * { position: relative; }
+.signs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.signs li { background: rgba(255,255,255,.75); border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: baseline; }
+.signs li::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 9999px; background: var(--peach-strong); transform: translateY(-1px); }
+
+/* reasons */
+.reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin: 0; }
+.reasons div { border-top: 3px solid var(--teal-soft); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.reasons div:nth-child(2) { border-color: var(--peach); }
+.reasons div:nth-child(3) { border-color: var(--sage); }
+.reasons div:nth-child(4) { border-color: var(--slate); }
+.reasons dt { font-weight: 800; color: var(--slate); font-size: 1.08rem; }
+.reasons dd { margin: 0; }
+
+/* compare table */
+.table-wrap { border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 0.97rem; min-width: 520px; }
+.compare th, .compare td { text-align: right; padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.compare thead th { background: var(--mint); color: var(--slate); font-weight: 800; }
+.compare thead th:nth-child(3) { background: var(--peach-50); }
+.compare tbody th { font-weight: 700; color: var(--muted); width: 22%; white-space: nowrap; }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare tbody tr { transition: background .2s; }
+.compare tbody tr:hover { background: var(--paper-2); }
+
+/* format */
+.format-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.format-facts div { background: var(--mint); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.format-facts .k { font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+.format-facts .v { font-weight: 800; color: var(--ink); font-size: 1.05rem; line-height: 1.4; }
+.small { font-size: 0.88rem; color: var(--muted); }
+ol.meetings { margin: 0; padding: 0; list-style: none; counter-reset: m; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ol.meetings li { counter-increment: m; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); transition: opacity .8s var(--ease), border-color .25s, transform .4s var(--ease); }
+ol.meetings li:hover { border-color: var(--teal-soft); transform: translateX(-4px); }
+ol.meetings li::before { content: counter(m); flex: none; width: 34px; height: 34px; border-radius: 9999px; display: grid; place-items: center; background: var(--teal); color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; }
 ul.dots { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 ul.dots li { position: relative; padding-right: 20px; }
 ul.dots li::before { content: ""; position: absolute; right: 2px; top: 0.72em; width: 7px; height: 7px; border-radius: 9999px; background: var(--teal); }
 
-/* why group */
-.reasons { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.reasons div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; }
-.reasons dt, .reasons strong { font-weight: 700; color: var(--slate); }
-.reasons p { min-width: 0; }
-
-/* format */
-.format { background: var(--mint); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-.format-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.format-facts div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.format-facts .k { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-.format-facts .v { font-weight: 700; color: var(--ink); font-size: 1.02rem; line-height: 1.4; }
-.format .small { font-size: 0.88rem; color: var(--muted); }
-
-ol.meetings { margin: 0; padding: 0; list-style: none; counter-reset: m; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-ol.meetings li { counter-increment: m; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
-ol.meetings li::before { content: counter(m); font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+/* join */
+.join { position: relative; overflow: hidden; background: var(--teal); color: #fff; border-radius: 20px; padding: 36px 30px; display: flex; flex-direction: column; gap: 14px; isolation: isolate; }
+.join h2 { color: #fff; }
+.join .orb { position: absolute; border-radius: 50%; z-index: -1; opacity: .35; animation: float 9s ease-in-out infinite alternate; }
+.join .orb.a { width: 200px; height: 200px; background: var(--teal-soft); left: -60px; top: -80px; }
+.join .orb.b { width: 140px; height: 140px; background: var(--peach); left: 18%; bottom: -70px; animation-delay: -3s; }
+.join .orb.c { width: 70px; height: 70px; background: var(--sage); left: 40%; top: 20px; animation-delay: -6s; }
+@keyframes float { to { transform: translate(24px, -18px) scale(1.08); } }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.contact a { color: var(--teal); background: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 9999px; transition: transform .2s var(--ease); }
+.contact a:hover { transform: translateY(-2px); }
 
 /* faq */
-.faq { border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 16px; }
+.faq { display: flex; flex-direction: column; gap: 10px; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); transition: opacity .8s var(--ease), transform .8s var(--ease), border-color .25s, background .25s; }
+.faq details[open] { border-color: var(--teal-soft); background: var(--paper-2); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--teal); font-weight: 800; font-size: 1.2rem; line-height: 1; }
-.faq details[open] summary::after { content: "−"; }
-.faq details p { padding: 0 0 18px; max-width: 62ch; }
+.faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 9999px; display: grid; place-items: center; background: var(--mint); color: var(--teal); font-weight: 800; font-size: 1.15rem; line-height: 1; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 18px 18px; max-width: 62ch; animation: fadeDown .35s var(--ease); }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } }
 
 /* help */
-.help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.help div { border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.help b { font-size: 1.5rem; color: var(--slate); font-variant-numeric: tabular-nums; }
+.help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.help a { border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; color: inherit; text-decoration: none; transition: opacity .8s var(--ease), border-color .25s, transform .4s var(--ease); }
+.help a:hover { border-color: var(--teal); transform: translateY(-3px); }
+.help b { font-size: 1.6rem; color: var(--slate); font-variant-numeric: tabular-nums; }
 .help span { font-size: 0.92rem; }
 
-/* footer */
-footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--muted); }
 footer .sig { font-size: 1rem; font-weight: 700; color: var(--slate); }
-footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: column; gap: 2px; }
+footer ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; direction: ltr; text-align: left; }
 
-/* call to action */
-.cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 4px; }
-.cta:hover { background: #276B65; }
-.cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-.join { border: 1px solid var(--teal-soft); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.contact { display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.contact a { font-weight: 700; text-decoration: none; }
-.contact a:hover { text-decoration: underline; }
-.reasons dd { margin: 0; }
-.help a { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 4px; height: 100%; }
-.help a:hover b { color: var(--teal); }
-html { scroll-behavior: smooth; }
-body { margin: 0; }
+/* scroll reveal (only when JS runs) */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .reveal.in.area:hover { transform: translateY(-4px); }
+.js .reveal.in.help-link:hover { transform: translateY(-3px); }
+.js ol.meetings li.reveal.in:hover { transform: translateX(-4px); }
 
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 720px) {
+  .page { gap: 64px; }
+  .hero { padding-block: 48px 80px; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .areas, ol.meetings, .help, .signs, .reasons { grid-template-columns: minmax(0, 1fr); }
+  .bar { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .timeline::before, .timeline::after { top: 9px; bottom: 9px; right: 9px; left: auto; width: 2px; height: auto; }
+  .timeline::after { transform-origin: top; transform: scaleY(var(--p, 1)); background: linear-gradient(to bottom, var(--teal-soft), var(--peach-strong)); }
+  .timeline li { padding-top: 0; padding-right: 38px; }
+  .format-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .note, .chart { padding: 22px; }
+  .join { padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .chart:not(.in) .fill { transform: none; }
+  .js .chart:not(.in) .val { opacity: 1; }
+}
 @media print {
   body { font-size: 12pt; }
-  .page { padding-block: 0; gap: 28px; }
-  .cta { display: none; }
-  .faq details > p { display: block; }
-  section, aside, .format, .join { break-inside: avoid; }
-  a { color: inherit; }
+  .progress, .hero canvas, .cta-row, .orb { display: none; }
+  .hero { background: none; padding-block: 0 24px; }
+  .stats { margin-top: 0; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .chart .fill { transform: none; }
+  .js .chart .val { opacity: 1; }
+  .join { background: none; color: var(--ink); border: 1px solid var(--line); }
+  .join h2 { color: var(--slate); }
+  section, aside, .chart, .join, .table-wrap { break-inside: avoid; }
+  .page { gap: 32px; }
 }
-
-@media (max-width: 680px) {
-  .page { gap: 44px; padding-block: 32px 48px; }
-  .areas, ol.meetings, .help { grid-template-columns: minmax(0, 1fr); }
-  .timeline { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .timeline::before { top: 7px; bottom: 7px; right: 7px; left: auto; width: 1px; height: auto; }
-  .timeline li { padding-top: 0; padding-right: 30px; }
-  .format-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reasons div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .figure { padding-left: 12px; }
-  .figure + .figure { padding-right: 12px; }
-  .figure b { font-size: 1.7rem; }
-}
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
-<main class="page">
+<div class="progress" aria-hidden="true"><span></span></div>
 
-  <header class="hero">
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
     <div class="discs" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="eyebrow">מידע פסיכו-חינוכי</div>
     <h1>אבות במעבר להורות</h1>
     <p class="lead">המעבר להורות משנה את החיים של אבות לא פחות מאשר של אמהות, אבל מדברים עליו הרבה פחות. בדף הזה ריכזתי מידע על מה שאבות עוברים מההיריון ועד סוף השנה הראשונה, ועל מה שקבוצת אבות יכולה לתת בתקופה הזאת.</p>
     <p class="byline">אוהד רייב, פסיכולוג חינוכי מומחה</p>
-    <a class="cta" href="#join">לפרטים והרשמה לקבוצה</a>
-  </header>
+    <div class="cta-row">
+      <a class="cta" href="#join">לפרטים והרשמה לקבוצה <span class="arrow" aria-hidden="true">←</span></a>
+      <a class="cta ghost" href="#change">מה משתנה אצל אבות</a>
+    </div>
+  </div>
+</header>
 
-  <div class="figures">
-    <div class="figure">
-      <b>כ-10%</b>
+<main class="wrap page">
+
+  <div class="stats">
+    <div class="stat reveal" style="--i:0">
+      <b><span data-count="10" data-prefix="כ-" data-suffix="%">כ-10%</span></b>
       <span>מהאבות חווים דיכאון בתקופה שבין ההיריון לגיל שנה של התינוק</span>
       <small>Paulson ו-Bazemore, 2010</small>
     </div>
-    <div class="figure">
+    <div class="stat hot reveal" style="--i:1">
       <b>3–6 חודשים</b>
       <span>אחרי הלידה. בטווח הזה שיעורי הדיכאון אצל אבות הם הגבוהים ביותר</span>
       <small>Paulson ו-Bazemore, 2010</small>
     </div>
+    <div class="stat reveal" style="--i:2">
+      <b><span data-count="8" data-suffix=" מפגשים">8 מפגשים</span></b>
+      <span>בקבוצת אבות, פעם בשבוע, שעה וחצי כל מפגש</span>
+      <small>מבנה אופייני לקבוצה</small>
+    </div>
   </div>
 
-  <section>
-    <div class="eyebrow">מה משתנה</div>
-    <h2>מה עובר על אבות בתקופה הזאת</h2>
-    <p class="prose">רוב האבות מצפים לשינוי מעשי. פחות אבות מצפים לשינוי בזהות, בזוגיות ובגוף. השינויים האלה נורמליים, והם קורים כמעט לכולם.</p>
+  <section class="reveal">
+    <div class="eyebrow">במספרים</div>
+    <h2>כמה אבות חווים דיכאון</h2>
+    <p class="prose">ניתוח-על של 43 מחקרים מצא שאבות בתקופה שסביב הלידה חווים דיכאון בשיעור כפול בערך מגברים באוכלוסייה הכללית. השיעור הגבוה ביותר נמצא שלושה עד שישה חודשים אחרי הלידה.</p>
+    <figure class="chart">
+      <figcaption class="chart-title">שיעור הדיכאון אצל גברים, באחוזים</figcaption>
+      <ol class="bars">
+        <li class="bar"><span class="lbl">גברים באוכלוסייה הכללית, לאורך שנה</span><span class="track"><span class="fill" style="--v:4.8"></span><span class="val">4.8%</span></span></li>
+        <li class="bar"><span class="lbl">אבות, מההיריון עד גיל שנה</span><span class="track"><span class="fill" style="--v:10.4"></span><span class="val">10.4%</span></span></li>
+        <li class="bar hot"><span class="lbl">אבות, 3–6 חודשים אחרי הלידה</span><span class="track"><span class="fill" style="--v:25.6"></span><span class="val">25.6%</span></span></li>
+      </ol>
+      <p class="chart-note">מקור: Paulson ו-Bazemore, 2010. ההערכה לחודשים 3–6 מבוססת על מספר קטן יותר של מחקרים, ולכן היא פחות מדויקת מההערכה הכללית.</p>
+    </figure>
+  </section>
+
+  <section id="change">
+    <div class="eyebrow reveal">מה משתנה</div>
+    <h2 class="reveal">מה עובר על אבות בתקופה הזאת</h2>
+    <p class="prose reveal">רוב האבות מצפים לשינוי מעשי. פחות אבות מצפים לשינוי בזהות, בזוגיות ובגוף. השינויים האלה נורמליים, והם קורים כמעט לכולם.</p>
     <div class="areas">
-      <div class="area">
+      <div class="area reveal" style="--i:0">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
         <h3>זהות</h3>
         <p>הרבה גברים מגיעים להורות עם תמונה של האבא שהם רוצים להיות, ולפעמים גם של האבא שהם לא רוצים להיות. המפגש עם תינוק אמיתי מעורר זיכרונות מהילדות ומהאבא שלהם עצמם.</p>
       </div>
-      <div class="area">
+      <div class="area reveal" style="--i:1">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
         <h3>זוגיות</h3>
         <p>תשומת הלב בבית עוברת לתינוק, ואבות רבים מרגישים מחוץ למעגל, בעיקר בחודשים הראשונים. אצל רוב הזוגות שביעות הרצון מהזוגיות יורדת בשנה הראשונה. זה תהליך מוכר ולא סימן שמשהו נשבר.</p>
       </div>
-      <div class="area">
+      <div class="area reveal" style="--i:2">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
         <h3>עבודה ופרנסה</h3>
         <p>חופשת הלידה של אבות קצרה, ורבים חוזרים לעבודה אחרי ימים ספורים. הלחץ לפרנס מתחזק בדיוק בתקופה שבה הבית צריך אותם יותר.</p>
       </div>
-      <div class="area">
+      <div class="area reveal" style="--i:3">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
         <h3>גוף ושינה</h3>
         <p>חוסר שינה מצטבר פוגע במצב הרוח ובסבלנות. אצל אבות שמטפלים בתינוק נמדדת ירידה בטסטוסטרון ועלייה באוקסיטוצין, ובמוח מתחזקים אזורים שקשורים לטיפול ולקשב לתינוק. הגוף של האב משתנה יחד עם התפקיד.</p>
       </div>
@@ -210,25 +334,25 @@ body { margin: 0; }
   </section>
 
   <section>
-    <div class="eyebrow">לאורך הזמן</div>
-    <h2>מההיריון ועד גיל שנה</h2>
-    <ol class="timeline">
-      <li>
+    <div class="eyebrow reveal">לאורך הזמן</div>
+    <h2 class="reveal">מההיריון ועד גיל שנה</h2>
+    <ol class="timeline" id="timeline">
+      <li class="reveal" style="--i:0">
         <span class="when">היריון</span>
         <h3>מחפש את המקום</h3>
         <p>התינוק עדיין מופשט. אבות רבים מרגישים שההיריון קורה בעיקר לבת הזוג. זה זמן טוב לדבר על ציפיות ועל חלוקת תפקידים.</p>
       </li>
-      <li>
+      <li class="reveal" style="--i:1">
         <span class="when">לידה ושבועות ראשונים</span>
         <h3>מחזיק את כולם</h3>
         <p>התרגשות ועייפות, ולפעמים חוויה קשה בחדר הלידה שאף אחד לא שואל עליה. האב דואג לכולם ופחות לעצמו.</p>
       </li>
-      <li class="peak">
+      <li class="peak reveal" style="--i:2">
         <span class="when">חודשים 3–6</span>
         <h3>העומס מצטבר</h3>
         <p>חזרה לעבודה, לילות קצרים ופחות זמן זוגי. בתקופה הזאת הסיכון לדיכאון אצל אבות הוא הגבוה ביותר.</p>
       </li>
-      <li>
+      <li class="reveal" style="--i:3">
         <span class="when">עד גיל שנה</span>
         <h3>הקשר נעשה הדדי</h3>
         <p>התינוק מחייך, מגיב ומתחיל לזחול. הרבה אבות מספרים שרק עכשיו הם מרגישים אבא באמת.</p>
@@ -236,10 +360,10 @@ body { margin: 0; }
     </ol>
   </section>
 
-  <aside class="note" aria-labelledby="signs">
+  <aside class="note reveal" aria-labelledby="signs">
     <h2 id="signs">מתי כדאי לשים לב</h2>
     <p class="prose">דיכאון אחרי לידה אצל גברים נראה הרבה פעמים אחרת מאשר אצל נשים. במקום עצב גלוי אפשר לראות:</p>
-    <ul class="dots">
+    <ul class="signs">
       <li>עצבנות, כעס והתפרצויות</li>
       <li>התרחקות מהבית ומהתינוק, או עבודה בלי הפסקה</li>
       <li>שתייה מוגברת, הימורים או שעות ארוכות מול מסכים</li>
@@ -250,48 +374,64 @@ body { margin: 0; }
   </aside>
 
   <section>
-    <div class="eyebrow">הקבוצה</div>
-    <h2>למה דווקא קבוצה</h2>
+    <div class="eyebrow reveal">הקבוצה</div>
+    <h2 class="reveal">למה דווקא קבוצה</h2>
     <dl class="reasons">
-      <div><dt>קל יותר לדבר</dt><dd><p>גברים פונים לעזרה פחות מנשים, במיוחד בנושאים רגשיים. מול אבות אחרים באותו שלב השיחה נפתחת מהר יותר.</p></dd></div>
-      <div><dt>אני לא היחיד</dt><dd><p>כשאב שומע שאחרים מרגישים כמוהו, התחושה שמשהו לא בסדר איתו נחלשת.</p></dd></div>
-      <div><dt>לומדים אחד מהשני</dt><dd><p>אבות מחליפים פתרונות מעשיים, מהרדמה של תינוק ועד שיחה עם בת הזוג על חלוקת הלילות.</p></dd></div>
-      <div><dt>זמן לאב עצמו</dt><dd><p>שעה וחצי בשבוע שמוקדשת לאב כאדם, ולא רק לתפקיד שלו בבית.</p></dd></div>
+      <div class="reveal" style="--i:0"><dt>קל יותר לדבר</dt><dd>גברים פונים לעזרה פחות מנשים, במיוחד בנושאים רגשיים. מול אבות אחרים באותו שלב השיחה נפתחת מהר יותר.</dd></div>
+      <div class="reveal" style="--i:1"><dt>אני לא היחיד</dt><dd>כשאב שומע שאחרים מרגישים כמוהו, התחושה שמשהו לא בסדר איתו נחלשת.</dd></div>
+      <div class="reveal" style="--i:2"><dt>לומדים אחד מהשני</dt><dd>אבות מחליפים פתרונות מעשיים, מהרדמה של תינוק ועד שיחה עם בת הזוג על חלוקת הלילות.</dd></div>
+      <div class="reveal" style="--i:3"><dt>זמן לאב עצמו</dt><dd>שעה וחצי בשבוע שמוקדשת לאב כאדם, ולא רק לתפקיד שלו בבית.</dd></div>
     </dl>
   </section>
 
-  <section>
-    <h2>איך נראית הקבוצה</h2>
-    <div class="format">
-      <div class="format-facts">
-        <div><span class="k">משתתפים</span><span class="v">6 עד 10 אבות</span></div>
-        <div><span class="k">מפגשים</span><span class="v">8 מפגשים שבועיים</span></div>
-        <div><span class="k">משך מפגש</span><span class="v">שעה וחצי</span></div>
-        <div><span class="k">למי</span><span class="v">מהשליש האחרון של ההיריון ועד שהתינוק בן שנה</span></div>
-      </div>
-      <p class="small">זה מבנה אופייני. הפרטים המדויקים נקבעים לכל קבוצה לפי המשתתפים.</p>
+  <section class="reveal">
+    <h2>קבוצת אבות או טיפול אישי</h2>
+    <p class="prose">שתי המסגרות לא מתחרות זו בזו. הטבלה עוזרת לחשוב מה מתאים עכשיו.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">היבט</span></th><th scope="col">קבוצת אבות</th><th scope="col">טיפול אישי</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">מה במרכז</th><td>התקופה הנוכחית וההתמודדות היומיומית</td><td>האדם כולו, כולל ההיסטוריה האישית</td></tr>
+          <tr><th scope="row">משך</th><td>8 מפגשים, מסגרת קצובה מראש</td><td>נקבע לפי הצורך</td></tr>
+          <tr><th scope="row">מה מקבלים</th><td>שיתוף, נורמליזציה ורעיונות מאבות אחרים</td><td>מקום פרטי להעמקה בקושי אישי</td></tr>
+          <tr><th scope="row">מתאים במיוחד</th><td>לאבות בלי קושי מוגדר שרוצים מקום לחשוב</td><td>כשיש מצוקה מתמשכת או סימנים לדיכאון</td></tr>
+        </tbody>
+      </table>
     </div>
-    <h3>נושאי המפגשים</h3>
+  </section>
+
+  <section>
+    <h2 class="reveal">איך נראית הקבוצה</h2>
+    <div class="format-facts">
+      <div class="reveal" style="--i:0"><span class="k">משתתפים</span><span class="v">6 עד 10 אבות</span></div>
+      <div class="reveal" style="--i:1"><span class="k">מפגשים</span><span class="v">8 מפגשים שבועיים</span></div>
+      <div class="reveal" style="--i:2"><span class="k">משך מפגש</span><span class="v">שעה וחצי</span></div>
+      <div class="reveal" style="--i:3"><span class="k">למי</span><span class="v">מהשליש האחרון של ההיריון ועד שהתינוק בן שנה</span></div>
+    </div>
+    <p class="small reveal">זה מבנה אופייני. הפרטים המדויקים נקבעים לכל קבוצה לפי המשתתפים.</p>
+    <h3 class="reveal">נושאי המפגשים</h3>
     <ol class="meetings">
-      <li>היכרות. מי אני כאבא ומה הביא אותי לכאן</li>
-      <li>האבא שהיה לי והאבא שאני רוצה להיות</li>
-      <li>להכיר את התינוק ולקרוא את הסימנים שלו</li>
-      <li>הזוגיות אחרי הלידה</li>
-      <li>עייפות, לחץ וכעס</li>
-      <li>עבודה, פרנסה ונוכחות בבית</li>
-      <li>מצב רוח. מתי זה יותר מעייפות</li>
-      <li>סיכום והמשך הדרך</li>
+      <li class="reveal" style="--i:0">היכרות. מי אני כאבא ומה הביא אותי לכאן</li>
+      <li class="reveal" style="--i:1">האבא שהיה לי והאבא שאני רוצה להיות</li>
+      <li class="reveal" style="--i:2">להכיר את התינוק ולקרוא את הסימנים שלו</li>
+      <li class="reveal" style="--i:3">הזוגיות אחרי הלידה</li>
+      <li class="reveal" style="--i:4">עייפות, לחץ וכעס</li>
+      <li class="reveal" style="--i:5">עבודה, פרנסה ונוכחות בבית</li>
+      <li class="reveal" style="--i:6">מצב רוח. מתי זה יותר מעייפות</li>
+      <li class="reveal" style="--i:7">סיכום והמשך הדרך</li>
     </ol>
-    <ul class="dots">
+    <ul class="dots reveal">
       <li>מה שנאמר בקבוצה נשאר בקבוצה.</li>
       <li>אין חובה לשתף. אפשר להקשיב ולהצטרף לשיחה כשמתאים.</li>
       <li>הקבוצה לא מחליפה טיפול אישי. מי שצריך יותר מזה יקבל הפניה.</li>
     </ul>
   </section>
 
-  <section id="join" aria-labelledby="join-title">
-    <div class="eyebrow">הרשמה</div>
+  <section id="join" aria-labelledby="join-title" class="reveal">
     <div class="join">
+      <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><span class="orb c" aria-hidden="true"></span>
       <h2 id="join-title">רוצה להצטרף לקבוצה הבאה?</h2>
       <p class="prose">אפשר לפנות בטלפון, בוואטסאפ או במייל. לפני ההצטרפות נקבע שיחה קצרה כדי לוודא שהקבוצה מתאימה לך ולענות על שאלות.</p>
       <!-- להשלמה: מספר טלפון בפורמט בינלאומי (למשל 9725XXXXXXXX), כתובת מייל, ומועד פתיחת הקבוצה הבאה -->
@@ -304,25 +444,25 @@ body { margin: 0; }
   </section>
 
   <section>
-    <h2>שאלות שאבות שואלים</h2>
+    <h2 class="reveal">שאלות שאבות שואלים</h2>
     <div class="faq">
-      <details>
+      <details class="reveal" style="--i:0">
         <summary>אין לי בעיה מיוחדת. הקבוצה מתאימה לי?</summary>
         <p>כן. רוב האבות מגיעים בלי בעיה מוגדרת. הם רוצים מקום לחשוב על השינוי ולשמוע איך אחרים מתמודדים.</p>
       </details>
-      <details>
+      <details class="reveal" style="--i:1">
         <summary>אני צריך לדבר בכל מפגש?</summary>
         <p>לא. כל אחד משתף בקצב שלו. יש אבות שמדברים מהמפגש הראשון ויש כאלה שרק אחרי כמה מפגשים.</p>
       </details>
-      <details>
+      <details class="reveal" style="--i:2">
         <summary>מה ההבדל בין קבוצה כזאת לבין טיפול?</summary>
         <p>הקבוצה מתמקדת בתקופה הנוכחית ובהתמודדות היומיומית. היא לא עוסקת לעומק בעבר האישי של כל משתתף. כשעולה צורך בטיפול אישי, המנחה מדבר על כך עם האב בנפרד.</p>
       </details>
-      <details>
+      <details class="reveal" style="--i:3">
         <summary>אפשר להצטרף כשבת הזוג עדיין בהיריון?</summary>
         <p>כן, ומומלץ. הצטרפות לפני הלידה עוזרת להגיע אליה עם ציפיות מציאותיות יותר ועם קבוצה שכבר מכירה.</p>
       </details>
-      <details>
+      <details class="reveal" style="--i:4">
         <summary>בת הזוג שלי צריכה להגיע?</summary>
         <p>הקבוצה מיועדת לאבות בלבד. זה חלק ממה שמאפשר לדבר בחופשיות. הרבה אבות מספרים שהשיחות בקבוצה שיפרו גם את השיחות בבית.</p>
       </details>
@@ -330,12 +470,12 @@ body { margin: 0; }
   </section>
 
   <section>
-    <h2>לעזרה עכשיו</h2>
-    <p class="prose">אם אתה במצוקה או חושב על פגיעה בעצמך, אל תחכה למפגש הבא.</p>
+    <h2 class="reveal">לעזרה עכשיו</h2>
+    <p class="prose reveal">אם אתה במצוקה או חושב על פגיעה בעצמך, אל תחכה למפגש הבא.</p>
     <div class="help">
-      <div><a href="tel:1201"><b>1201</b><span>ער"ן, עזרה ראשונה נפשית בטלפון, בכל שעות היממה</span></a></div>
-      <div><a href="https://sahar.org.il" target="_blank" rel="noopener"><b>סה"ר</b><span>סיוע והקשבה בצ'אט, באתר sahar.org.il</span></a></div>
-      <div><a href="tel:101"><b>101</b><span>מד"א, במצב של סכנה מיידית. אפשר גם לפנות לחדר מיון</span></a></div>
+      <a class="reveal help-link" style="--i:0" href="tel:1201"><b>1201</b><span>ער"ן, עזרה ראשונה נפשית בטלפון, בכל שעות היממה</span></a>
+      <a class="reveal help-link" style="--i:1" href="https://sahar.org.il" target="_blank" rel="noopener"><b>סה"ר</b><span>סיוע והקשבה בצ'אט, באתר sahar.org.il</span></a>
+      <a class="reveal help-link" style="--i:2" href="tel:101"><b>101</b><span>מד"א, במצב של סכנה מיידית. אפשר גם לפנות לחדר מיון</span></a>
     </div>
   </section>
 
@@ -343,15 +483,135 @@ body { margin: 0; }
     <span class="sig">אוהד רייב, פסיכולוג חינוכי מומחה</span>
     <p>המידע בדף הוא מידע כללי ואינו מחליף ייעוץ אישי.</p>
     <span>מקורות</span>
-    <ol dir="ltr" style="text-align:left">
-      <li>Paulson, J. F., &amp; Bazemore, S. D. (2010). Prenatal and postpartum depression in fathers. JAMA, 303(19), 1961–1969.</li>
+    <ol>
+      <li>Paulson, J. F., &amp; Bazemore, S. D. (2010). Prenatal and postpartum depression in fathers and its association with maternal depression: A meta-analysis. JAMA, 303(19), 1961–1969.</li>
       <li>Gettler, L. T., et al. (2011). Longitudinal evidence that fatherhood decreases testosterone in human males. PNAS, 108(39), 16194–16199.</li>
-      <li>Abraham, E., et al. (2014). Father's brain is sensitive to childcare experiences. PNAS, 111(27), 9792–9797.</li>
       <li>Gordon, I., Zagoory-Sharon, O., Leckman, J. F., &amp; Feldman, R. (2010). Oxytocin and the development of parenting in humans. Biological Psychiatry, 68(4), 377–382.</li>
+      <li>Abraham, E., et al. (2014). Father's brain is sensitive to childcare experiences. PNAS, 111(27), 9792–9797.</li>
       <li>Doss, B. D., et al. (2009). The effect of the transition to parenthood on relationship quality. Journal of Personality and Social Psychology, 96(3), 601–619.</li>
     </ol>
   </footer>
 
 </main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reading progress + timeline line */
+  var bar = document.querySelector('.progress span');
+  var tl = document.getElementById('timeline');
+  var items = tl ? tl.querySelectorAll('li') : [];
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    if (tl) {
+      var r = tl.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
+      if (reduce) p = 1;
+      tl.style.setProperty('--p', p.toFixed(3));
+      items.forEach(function (li, i) { li.classList.toggle('lit', p >= (i + 0.4) / items.length); });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* count-up numbers */
+  function countUp(el) {
+    if (reduce) return;
+    var target = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    var t0 = null, dur = 1200;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(target * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* reveal on scroll */
+  var targets = document.querySelectorAll('.reveal, .chart');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* drifting dots in the hero */
+  var canvas = document.querySelector('.hero canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var colors = ['127,196,190', '244,177,147', '169,211,182', '78,102,128'];
+  var dots = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), running = true, raf;
+  function size() {
+    var r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(46, Math.max(18, W * H / 16000)));
+    dots = [];
+    for (var i = 0; i < n; i++) {
+      dots.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 2 + Math.random() * 7,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        c: colors[i % colors.length], a: 0.18 + Math.random() * 0.35,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  var mouse = { x: -999, y: -999 };
+  var hero = canvas.parentElement;
+  hero.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      if (!reduce) {
+        d.x += d.vx; d.y += d.vy + Math.sin(t / 2400 + d.ph) * 0.08;
+        var dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110 && dist > 0) { d.x += dx / dist * 0.9; d.y += dy / dist * 0.9; }
+        if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
+        if (d.y < -10) d.y = H + 10; if (d.y > H + 10) d.y = -10;
+      }
+      for (var j = i + 1; j < dots.length; j++) {
+        var e = dots[j], ddx = d.x - e.x, ddy = d.y - e.y, dd = ddx * ddx + ddy * ddy;
+        if (dd < 9000) {
+          ctx.strokeStyle = 'rgba(127,196,190,' + (0.22 * (1 - dd / 9000)).toFixed(3) + ')';
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(e.x, e.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + d.c + ',' + d.a + ')';
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (running && !reduce) raf = requestAnimationFrame(draw);
+  }
+  size();
+  draw(0);
+  window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  if ('IntersectionObserver' in window && !reduce) {
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis && !running) { running = true; raf = requestAnimationFrame(draw); }
+      if (!vis) { running = false; cancelAnimationFrame(raf); }
+    }).observe(canvas);
+  }
+})();
+</script>
 </body>
 </html>
