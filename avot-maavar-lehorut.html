@@ -1,0 +1,303 @@
+<title>אבות במעבר להורות</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one calm RTL reading column on white paper, logo colors in small doses (design system: אוהד רייב). Deliberately light-only, like his documents. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #2E3D4F;
+  --slate: #4E6680;
+  --muted: #5F6B78;
+  --teal: #2F7F78;
+  --teal-soft: #7FC4BE;
+  --mint: #EAF5F2;
+  --peach: #F4B193;
+  --peach-50: #FDF1EA;
+  --sage: #A9D3B6;
+  --line: #D6DEE5;
+  --font: "Assistant", "Arial", sans-serif;
+  color-scheme: light;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.7; }
+.page { direction: rtl; text-align: right; max-width: 760px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { color: var(--slate); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+p { margin: 0; }
+a { color: var(--teal); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+section { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: var(--teal); }
+.prose { max-width: 62ch; }
+
+/* hero */
+.hero { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+.discs { display: flex; gap: 8px; }
+.discs span { width: 14px; height: 14px; border-radius: 9999px; display: block; }
+.discs span:nth-child(1) { background: var(--teal-soft); }
+.discs span:nth-child(2) { background: var(--peach); }
+.discs span:nth-child(3) { background: var(--sage); }
+.lead { font-size: 1.18rem; line-height: 1.75; max-width: 58ch; }
+.byline { font-size: 0.88rem; color: var(--muted); }
+
+/* figures */
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
+.figure { padding: 20px 0 20px 24px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.figure + .figure { border-right: 1px solid var(--line); padding-right: 24px; }
+.figure b { font-size: 2.1rem; font-weight: 800; color: var(--teal); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.figure span { font-size: 0.95rem; color: var(--ink); }
+.figure small { font-size: 0.78rem; color: var(--muted); }
+
+/* change areas */
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
+.area { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.area h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--teal-soft); margin-left: 8px; vertical-align: middle; }
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; position: relative; }
+.timeline::before { content: ""; position: absolute; top: 7px; right: 7px; left: 7px; height: 1px; background: var(--line); }
+.timeline li { position: relative; padding-top: 30px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.timeline li::before { content: ""; position: absolute; top: 0; right: 0; width: 15px; height: 15px; border-radius: 9999px; background: var(--paper); border: 2px solid var(--teal-soft); box-sizing: border-box; }
+.timeline li.peak::before { background: var(--peach); border-color: var(--peach); }
+.timeline .when { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.timeline p { font-size: 0.95rem; line-height: 1.6; }
+
+/* note box */
+.note { background: var(--peach-50); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.note h2 { font-size: 1.3rem; }
+ul.dots { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+ul.dots li { position: relative; padding-right: 20px; }
+ul.dots li::before { content: ""; position: absolute; right: 2px; top: 0.72em; width: 7px; height: 7px; border-radius: 9999px; background: var(--teal); }
+
+/* why group */
+.reasons { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.reasons div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; }
+.reasons dt, .reasons strong { font-weight: 700; color: var(--slate); }
+.reasons p { min-width: 0; }
+
+/* format */
+.format { background: var(--mint); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.format-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.format-facts div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.format-facts .k { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.format-facts .v { font-weight: 700; color: var(--ink); font-size: 1.02rem; line-height: 1.4; }
+.format .small { font-size: 0.88rem; color: var(--muted); }
+
+ol.meetings { margin: 0; padding: 0; list-style: none; counter-reset: m; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+ol.meetings li { counter-increment: m; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ol.meetings li::before { content: counter(m); font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+
+/* faq */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--teal); font-weight: 800; font-size: 1.2rem; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 18px; max-width: 62ch; }
+
+/* help */
+.help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.help div { border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.help b { font-size: 1.5rem; color: var(--slate); font-variant-numeric: tabular-nums; }
+.help span { font-size: 0.92rem; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+footer .sig { font-size: 1rem; font-weight: 700; color: var(--slate); }
+footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: column; gap: 2px; }
+
+@media (max-width: 680px) {
+  .page { gap: 44px; padding-block: 32px 48px; }
+  .areas, ol.meetings, .help { grid-template-columns: minmax(0, 1fr); }
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .timeline::before { top: 7px; bottom: 7px; right: 7px; left: auto; width: 1px; height: auto; }
+  .timeline li { padding-top: 0; padding-right: 30px; }
+  .format-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reasons div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .figure { padding-left: 12px; }
+  .figure + .figure { padding-right: 12px; }
+  .figure b { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="page" dir="rtl" lang="he">
+
+  <header class="hero">
+    <div class="discs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="eyebrow">מידע פסיכו-חינוכי</div>
+    <h1>אבות במעבר להורות</h1>
+    <p class="lead">המעבר להורות משנה את החיים של אבות לא פחות מאשר של אמהות, אבל מדברים עליו הרבה פחות. בדף הזה ריכזתי מידע על מה שאבות עוברים מההיריון ועד סוף השנה הראשונה, ועל מה שקבוצת אבות יכולה לתת בתקופה הזאת.</p>
+    <p class="byline">אוהד רייב, פסיכולוג חינוכי מומחה</p>
+  </header>
+
+  <div class="figures">
+    <div class="figure">
+      <b>כ-10%</b>
+      <span>מהאבות חווים דיכאון בתקופה שבין ההיריון לגיל שנה של התינוק</span>
+      <small>Paulson ו-Bazemore, 2010</small>
+    </div>
+    <div class="figure">
+      <b>3–6 חודשים</b>
+      <span>אחרי הלידה. בטווח הזה שיעורי הדיכאון אצל אבות הם הגבוהים ביותר</span>
+      <small>Paulson ו-Bazemore, 2010</small>
+    </div>
+  </div>
+
+  <section>
+    <div class="eyebrow">מה משתנה</div>
+    <h2>מה עובר על אבות בתקופה הזאת</h2>
+    <p class="prose">רוב האבות מצפים לשינוי מעשי. פחות אבות מצפים לשינוי בזהות, בזוגיות ובגוף. השינויים האלה נורמליים, והם קורים כמעט לכולם.</p>
+    <div class="areas">
+      <div class="area">
+        <h3>זהות</h3>
+        <p>הרבה גברים מגיעים להורות עם תמונה של האבא שהם רוצים להיות, ולפעמים גם של האבא שהם לא רוצים להיות. המפגש עם תינוק אמיתי מעורר זיכרונות מהילדות ומהאבא שלהם עצמם.</p>
+      </div>
+      <div class="area">
+        <h3>זוגיות</h3>
+        <p>תשומת הלב בבית עוברת לתינוק, ואבות רבים מרגישים מחוץ למעגל, בעיקר בחודשים הראשונים. אצל רוב הזוגות שביעות הרצון מהזוגיות יורדת בשנה הראשונה. זה תהליך מוכר ולא סימן שמשהו נשבר.</p>
+      </div>
+      <div class="area">
+        <h3>עבודה ופרנסה</h3>
+        <p>חופשת הלידה של אבות קצרה, ורבים חוזרים לעבודה אחרי ימים ספורים. הלחץ לפרנס מתחזק בדיוק בתקופה שבה הבית צריך אותם יותר.</p>
+      </div>
+      <div class="area">
+        <h3>גוף ושינה</h3>
+        <p>חוסר שינה מצטבר פוגע במצב הרוח ובסבלנות. אצל אבות שמטפלים בתינוק נמדדת ירידה בטסטוסטרון ועלייה באוקסיטוצין, ובמוח מתחזקים אזורים שקשורים לטיפול ולקשב לתינוק. הגוף של האב משתנה יחד עם התפקיד.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">לאורך הזמן</div>
+    <h2>מההיריון ועד גיל שנה</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">היריון</span>
+        <h3>מחפש את המקום</h3>
+        <p>התינוק עדיין מופשט. אבות רבים מרגישים שההיריון קורה בעיקר לבת הזוג. זה זמן טוב לדבר על ציפיות ועל חלוקת תפקידים.</p>
+      </li>
+      <li>
+        <span class="when">לידה ושבועות ראשונים</span>
+        <h3>מחזיק את כולם</h3>
+        <p>התרגשות ועייפות, ולפעמים חוויה קשה בחדר הלידה שאף אחד לא שואל עליה. האב דואג לכולם ופחות לעצמו.</p>
+      </li>
+      <li class="peak">
+        <span class="when">חודשים 2–6</span>
+        <h3>העומס מצטבר</h3>
+        <p>חזרה לעבודה, לילות קצרים ופחות זמן זוגי. בתקופה הזאת הסיכון לדיכאון אצל אבות הוא הגבוה ביותר.</p>
+      </li>
+      <li>
+        <span class="when">עד גיל שנה</span>
+        <h3>הקשר נעשה הדדי</h3>
+        <p>התינוק מחייך, מגיב ומתחיל לזחול. הרבה אבות מספרים שרק עכשיו הם מרגישים אבא באמת.</p>
+      </li>
+    </ol>
+  </section>
+
+  <aside class="note" aria-labelledby="signs">
+    <h2 id="signs">מתי כדאי לשים לב</h2>
+    <p class="prose">דיכאון אחרי לידה אצל גברים נראה הרבה פעמים אחרת מאשר אצל נשים. במקום עצב גלוי אפשר לראות:</p>
+    <ul class="dots">
+      <li>עצבנות, כעס והתפרצויות</li>
+      <li>התרחקות מהבית ומהתינוק, או עבודה בלי הפסקה</li>
+      <li>שתייה מוגברת, הימורים או שעות ארוכות מול מסכים</li>
+      <li>כאבי ראש, כאבי בטן ותלונות גופניות אחרות</li>
+      <li>תחושה שהמשפחה הייתה מסתדרת טוב יותר בלעדיו</li>
+    </ul>
+    <p class="prose">אם סימנים כאלה נמשכים יותר משבועיים, כדאי לפנות לרופא המשפחה או לאיש מקצוע בבריאות הנפש. דיכאון אצל הורה אחד מעלה את הסיכון לדיכאון אצל ההורה השני, ולכן עזרה לאב היא גם עזרה לכל המשפחה.</p>
+  </aside>
+
+  <section>
+    <div class="eyebrow">הקבוצה</div>
+    <h2>למה דווקא קבוצה</h2>
+    <dl class="reasons">
+      <div><dt>קל יותר לדבר</dt><dd style="margin:0"><p>גברים פונים לעזרה פחות מנשים, במיוחד בנושאים רגשיים. מול אבות אחרים באותו שלב השיחה נפתחת מהר יותר.</p></dd></div>
+      <div><dt>אני לא היחיד</dt><dd style="margin:0"><p>כשאב שומע שאחרים מרגישים כמוהו, התחושה שמשהו לא בסדר איתו נחלשת.</p></dd></div>
+      <div><dt>לומדים אחד מהשני</dt><dd style="margin:0"><p>אבות מחליפים פתרונות מעשיים, מהרדמה של תינוק ועד שיחה עם בת הזוג על חלוקת הלילות.</p></dd></div>
+      <div><dt>זמן לאב עצמו</dt><dd style="margin:0"><p>שעה וחצי בשבוע שמוקדשת לאב כאדם, ולא רק לתפקיד שלו בבית.</p></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>איך נראית הקבוצה</h2>
+    <div class="format">
+      <div class="format-facts">
+        <div><span class="k">משתתפים</span><span class="v">6 עד 10 אבות</span></div>
+        <div><span class="k">מפגשים</span><span class="v">8 מפגשים שבועיים</span></div>
+        <div><span class="k">משך מפגש</span><span class="v">שעה וחצי</span></div>
+        <div><span class="k">למי</span><span class="v">מהשליש האחרון של ההיריון ועד שהתינוק בן שנה</span></div>
+      </div>
+      <p class="small">זה מבנה אופייני. הפרטים המדויקים נקבעים לכל קבוצה לפי המשתתפים.</p>
+    </div>
+    <h3>נושאי המפגשים</h3>
+    <ol class="meetings">
+      <li>היכרות. מי אני כאבא ומה הביא אותי לכאן</li>
+      <li>האבא שהיה לי והאבא שאני רוצה להיות</li>
+      <li>להכיר את התינוק ולקרוא את הסימנים שלו</li>
+      <li>הזוגיות אחרי הלידה</li>
+      <li>עייפות, לחץ וכעס</li>
+      <li>עבודה, פרנסה ונוכחות בבית</li>
+      <li>מצב רוח. מתי זה יותר מעייפות</li>
+      <li>סיכום והמשך הדרך</li>
+    </ol>
+    <ul class="dots">
+      <li>מה שנאמר בקבוצה נשאר בקבוצה.</li>
+      <li>אין חובה לשתף. אפשר להקשיב ולהצטרף לשיחה כשמתאים.</li>
+      <li>הקבוצה לא מחליפה טיפול אישי. מי שצריך יותר מזה יקבל הפניה.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>שאלות שאבות שואלים</h2>
+    <div class="faq">
+      <details>
+        <summary>אין לי בעיה מיוחדת. הקבוצה מתאימה לי?</summary>
+        <p>כן. רוב האבות מגיעים בלי בעיה מוגדרת. הם רוצים מקום לחשוב על השינוי ולשמוע איך אחרים מתמודדים.</p>
+      </details>
+      <details>
+        <summary>אני צריך לדבר בכל מפגש?</summary>
+        <p>לא. כל אחד משתף בקצב שלו. יש אבות שמדברים מהמפגש הראשון ויש כאלה שרק אחרי כמה מפגשים.</p>
+      </details>
+      <details>
+        <summary>מה ההבדל בין קבוצה כזאת לבין טיפול?</summary>
+        <p>הקבוצה מתמקדת בתקופה הנוכחית ובהתמודדות היומיומית. היא לא עוסקת לעומק בעבר האישי של כל משתתף. כשעולה צורך בטיפול אישי, המנחה מדבר על כך עם האב בנפרד.</p>
+      </details>
+      <details>
+        <summary>אפשר להצטרף כשבת הזוג עדיין בהיריון?</summary>
+        <p>כן, ומומלץ. הצטרפות לפני הלידה עוזרת להגיע אליה עם ציפיות מציאותיות יותר ועם קבוצה שכבר מכירה.</p>
+      </details>
+      <details>
+        <summary>בת הזוג שלי צריכה להגיע?</summary>
+        <p>הקבוצה מיועדת לאבות בלבד. זה חלק ממה שמאפשר לדבר בחופשיות. הרבה אבות מספרים שהשיחות בקבוצה שיפרו גם את השיחות בבית.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>לעזרה עכשיו</h2>
+    <p class="prose">אם אתה במצוקה או חושב על פגיעה בעצמך, אל תחכה למפגש הבא.</p>
+    <div class="help">
+      <div><b>1201</b><span>ער"ן, עזרה ראשונה נפשית בטלפון, בכל שעות היממה</span></div>
+      <div><b>סה"ר</b><span>סיוע והקשבה בצ'אט, באתר sahar.org.il</span></div>
+      <div><b>101</b><span>מד"א, במצב של סכנה מיידית. אפשר גם לפנות לחדר מיון</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="sig">אוהד רייב, פסיכולוג חינוכי מומחה</span>
+    <p>המידע בדף הוא מידע כללי ואינו מחליף ייעוץ אישי.</p>
+    <span>מקורות</span>
+    <ol dir="ltr" style="text-align:left">
+      <li>Paulson, J. F., &amp; Bazemore, S. D. (2010). Prenatal and postpartum depression in fathers. JAMA, 303(19), 1961–1969.</li>
+      <li>Gettler, L. T., et al. (2011). Longitudinal evidence that fatherhood decreases testosterone in human males. PNAS, 108(39), 16194–16199.</li>
+      <li>Abraham, E., et al. (2014). Father's brain is sensitive to childcare experiences. PNAS, 111(27), 9792–9797.</li>
+      <li>Doss, B. D., et al. (2009). The effect of the transition to parenthood on relationship quality. Journal of Personality and Social Psychology, 96(3), 601–619.</li>
+    </ol>
+  </footer>
+
+</div>
