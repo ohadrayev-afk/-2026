@@ -1,5 +1,16 @@
-<title>אבות במעבר להורות</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אבות במעבר להורות | אוהד רייב</title>
+<meta name="description" content="מה עובר על אבות מההיריון ועד שהתינוק בן שנה, סימנים לדיכאון אחרי לידה אצל גברים, ומידע על קבוצת אבות בהנחיית אוהד רייב, פסיכולוג חינוכי מומחה.">
+<meta name="theme-color" content="#2F7F78">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="אבות במעבר להורות">
+<meta property="og:description" content="מה עובר על אבות מההיריון ועד גיל שנה, ומה קבוצת אבות יכולה לתת בתקופה הזאת.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='16' r='6' fill='%237FC4BE'/%3E%3Ccircle cx='24' cy='16' r='6' fill='%23F4B193'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
@@ -110,6 +121,29 @@ footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; fl
 footer .sig { font-size: 1rem; font-weight: 700; color: var(--slate); }
 footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: column; gap: 2px; }
 
+/* call to action */
+.cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 4px; }
+.cta:hover { background: #276B65; }
+.cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.join { border: 1px solid var(--teal-soft); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.contact a { font-weight: 700; text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+.reasons dd { margin: 0; }
+.help a { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 4px; height: 100%; }
+.help a:hover b { color: var(--teal); }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+
+@media print {
+  body { font-size: 12pt; }
+  .page { padding-block: 0; gap: 28px; }
+  .cta { display: none; }
+  .faq details > p { display: block; }
+  section, aside, .format, .join { break-inside: avoid; }
+  a { color: inherit; }
+}
+
 @media (max-width: 680px) {
   .page { gap: 44px; padding-block: 32px 48px; }
   .areas, ol.meetings, .help { grid-template-columns: minmax(0, 1fr); }
@@ -124,8 +158,10 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+</head>
+<body>
 
-<div class="page" dir="rtl" lang="he">
+<main class="page">
 
   <header class="hero">
     <div class="discs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -133,6 +169,7 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
     <h1>אבות במעבר להורות</h1>
     <p class="lead">המעבר להורות משנה את החיים של אבות לא פחות מאשר של אמהות, אבל מדברים עליו הרבה פחות. בדף הזה ריכזתי מידע על מה שאבות עוברים מההיריון ועד סוף השנה הראשונה, ועל מה שקבוצת אבות יכולה לתת בתקופה הזאת.</p>
     <p class="byline">אוהד רייב, פסיכולוג חינוכי מומחה</p>
+    <a class="cta" href="#join">לפרטים והרשמה לקבוצה</a>
   </header>
 
   <div class="figures">
@@ -187,7 +224,7 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
         <p>התרגשות ועייפות, ולפעמים חוויה קשה בחדר הלידה שאף אחד לא שואל עליה. האב דואג לכולם ופחות לעצמו.</p>
       </li>
       <li class="peak">
-        <span class="when">חודשים 2–6</span>
+        <span class="when">חודשים 3–6</span>
         <h3>העומס מצטבר</h3>
         <p>חזרה לעבודה, לילות קצרים ופחות זמן זוגי. בתקופה הזאת הסיכון לדיכאון אצל אבות הוא הגבוה ביותר.</p>
       </li>
@@ -216,10 +253,10 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
     <div class="eyebrow">הקבוצה</div>
     <h2>למה דווקא קבוצה</h2>
     <dl class="reasons">
-      <div><dt>קל יותר לדבר</dt><dd style="margin:0"><p>גברים פונים לעזרה פחות מנשים, במיוחד בנושאים רגשיים. מול אבות אחרים באותו שלב השיחה נפתחת מהר יותר.</p></dd></div>
-      <div><dt>אני לא היחיד</dt><dd style="margin:0"><p>כשאב שומע שאחרים מרגישים כמוהו, התחושה שמשהו לא בסדר איתו נחלשת.</p></dd></div>
-      <div><dt>לומדים אחד מהשני</dt><dd style="margin:0"><p>אבות מחליפים פתרונות מעשיים, מהרדמה של תינוק ועד שיחה עם בת הזוג על חלוקת הלילות.</p></dd></div>
-      <div><dt>זמן לאב עצמו</dt><dd style="margin:0"><p>שעה וחצי בשבוע שמוקדשת לאב כאדם, ולא רק לתפקיד שלו בבית.</p></dd></div>
+      <div><dt>קל יותר לדבר</dt><dd><p>גברים פונים לעזרה פחות מנשים, במיוחד בנושאים רגשיים. מול אבות אחרים באותו שלב השיחה נפתחת מהר יותר.</p></dd></div>
+      <div><dt>אני לא היחיד</dt><dd><p>כשאב שומע שאחרים מרגישים כמוהו, התחושה שמשהו לא בסדר איתו נחלשת.</p></dd></div>
+      <div><dt>לומדים אחד מהשני</dt><dd><p>אבות מחליפים פתרונות מעשיים, מהרדמה של תינוק ועד שיחה עם בת הזוג על חלוקת הלילות.</p></dd></div>
+      <div><dt>זמן לאב עצמו</dt><dd><p>שעה וחצי בשבוע שמוקדשת לאב כאדם, ולא רק לתפקיד שלו בבית.</p></dd></div>
     </dl>
   </section>
 
@@ -252,6 +289,20 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
     </ul>
   </section>
 
+  <section id="join" aria-labelledby="join-title">
+    <div class="eyebrow">הרשמה</div>
+    <div class="join">
+      <h2 id="join-title">רוצה להצטרף לקבוצה הבאה?</h2>
+      <p class="prose">אפשר לפנות בטלפון, בוואטסאפ או במייל. לפני ההצטרפות נקבע שיחה קצרה כדי לוודא שהקבוצה מתאימה לך ולענות על שאלות.</p>
+      <!-- להשלמה: מספר טלפון בפורמט בינלאומי (למשל 9725XXXXXXXX), כתובת מייל, ומועד פתיחת הקבוצה הבאה -->
+      <div class="contact">
+        <a href="tel:+972500000000">טלפון: [להשלמה]</a>
+        <a href="https://wa.me/972500000000">וואטסאפ: [להשלמה]</a>
+        <a href="mailto:example@example.com">מייל: [להשלמה]</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <h2>שאלות שאבות שואלים</h2>
     <div class="faq">
@@ -282,9 +333,9 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
     <h2>לעזרה עכשיו</h2>
     <p class="prose">אם אתה במצוקה או חושב על פגיעה בעצמך, אל תחכה למפגש הבא.</p>
     <div class="help">
-      <div><b>1201</b><span>ער"ן, עזרה ראשונה נפשית בטלפון, בכל שעות היממה</span></div>
-      <div><b>סה"ר</b><span>סיוע והקשבה בצ'אט, באתר sahar.org.il</span></div>
-      <div><b>101</b><span>מד"א, במצב של סכנה מיידית. אפשר גם לפנות לחדר מיון</span></div>
+      <div><a href="tel:1201"><b>1201</b><span>ער"ן, עזרה ראשונה נפשית בטלפון, בכל שעות היממה</span></a></div>
+      <div><a href="https://sahar.org.il" target="_blank" rel="noopener"><b>סה"ר</b><span>סיוע והקשבה בצ'אט, באתר sahar.org.il</span></a></div>
+      <div><a href="tel:101"><b>101</b><span>מד"א, במצב של סכנה מיידית. אפשר גם לפנות לחדר מיון</span></a></div>
     </div>
   </section>
 
@@ -296,8 +347,11 @@ footer ol { margin: 0; padding-right: 18px; display: flex; flex-direction: colum
       <li>Paulson, J. F., &amp; Bazemore, S. D. (2010). Prenatal and postpartum depression in fathers. JAMA, 303(19), 1961–1969.</li>
       <li>Gettler, L. T., et al. (2011). Longitudinal evidence that fatherhood decreases testosterone in human males. PNAS, 108(39), 16194–16199.</li>
       <li>Abraham, E., et al. (2014). Father's brain is sensitive to childcare experiences. PNAS, 111(27), 9792–9797.</li>
+      <li>Gordon, I., Zagoory-Sharon, O., Leckman, J. F., &amp; Feldman, R. (2010). Oxytocin and the development of parenting in humans. Biological Psychiatry, 68(4), 377–382.</li>
       <li>Doss, B. D., et al. (2009). The effect of the transition to parenthood on relationship quality. Journal of Personality and Social Psychology, 96(3), 601–619.</li>
     </ol>
   </footer>
 
-</div>
+</main>
+</body>
+</html>
